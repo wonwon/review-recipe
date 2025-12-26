@@ -1,0 +1,92 @@
+/* Load Google Font - must be first */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+/* Custom theme configuration */
+@theme {
+  --color-cream: #FFF8F0;
+  --color-cream-dark: #F5EDE3;
+  --color-kitchen-orange: #F97316;
+  --color-kitchen-orange-light: #FDBA74;
+  --color-kitchen-orange-dark: #EA580C;
+  --color-popular: #EF4444;
+  
+  --font-family-sans: 'Inter', 'Hiragino Sans', sans-serif;
+  
+  --animate-bounce-subtle: bounce-subtle 0.3s ease-out;
+  --animate-fade-in: fade-in 0.3s ease-out;
+  
+  @keyframes bounce-subtle {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+  
+  @keyframes fade-in {
+    0% { opacity: 0; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* Base styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: #1f2937;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Component styles */
+.btn-primary {
+  background-color: var(--color-kitchen-orange);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-kitchen-orange-dark);
+}
+
+.btn-primary:active {
+  transform: scale(0.95);
+}
+
+.card {
+  background-color: white;
+  border-radius: 1rem;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  padding: 1.5rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-weight: 500;
+  transition: all 0.2s;
+  cursor: pointer;
+  user-select: none;
+}
+
+.chip-default {
+  background-color: var(--color-cream-dark);
+  color: #374151;
+}
+
+.chip-default:hover {
+  background-color: #e5e7eb;
+}
+
+.chip-selected {
+  background-color: var(--color-kitchen-orange);
+  color: white;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
